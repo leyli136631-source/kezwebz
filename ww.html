@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kez Portfolio - Ultra Interactive Luxury</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:wght@400;500;700&display=swap');
+
+/* ===== GLOBAL ===== */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Playfair Display', serif;}
+body {background:#0c0c0c; color:#fff; overflow-x:hidden; scroll-behavior:smooth;}
+section{padding:100px 20px; min-height:100vh; display:flex; flex-direction:column; align-items:center; text-align:center; position:relative; transition:all 1s ease; perspective:1500px;}
+a{text-decoration:none;}
+
+/* ===== PARTICLES ===== */
+#particles {position:fixed; top:0; left:0; width:100%; height:100%; z-index:-1; background:#0c0c0c; overflow:hidden;}
+.particle {position:absolute; background:linear-gradient(45deg,#FFD700,#b19cd9); border-radius:50%; opacity:0.6; filter:blur(2px); animation:float 25s linear infinite;}
+@keyframes float {0%{transform:translateY(0) translateX(0);}50%{transform:translateY(-600px) translateX(300px);}100%{transform:translateY(0) translateX(-300px);}}
+
+/* ===== NAVBAR ===== */
+nav {position:fixed; width:100%; top:0; left:0; background:rgba(0,0,0,0.85); display:flex; justify-content:space-between; align-items:center; padding:15px 30px; z-index:1000; backdrop-filter:blur(12px);}
+nav h1 {font-family:'Cinzel', serif; font-size:1.9rem; color:#FFD700; letter-spacing:2px; cursor:pointer; transition:0.5s; text-shadow:0 0 10px #FFD700,0 0 30px #b19cd9;}
+nav h1:hover{transform:scale(1.1);}
+nav ul{display:flex; list-style:none; gap:25px;}
+nav ul li{font-weight:500; cursor:pointer; transition:0.3s; color:#fff;}
+nav ul li:hover{color:#b19cd9; transform:scale(1.2); text-shadow:0 0 5px #FFD700;}
+
+/* ===== HEADINGS ===== */
+h2{font-family:'Cinzel', serif; font-size:2.8rem; color:#FFD700; margin-bottom:40px; text-shadow:0 0 15px #FFD700,0 0 35px #b19cd9; opacity:0; transform:translateY(50px); transition:all 1s ease;}
+p{max-width:700px; line-height:1.8; margin-bottom:30px; font-size:1.1rem; color:#d0d0d0; opacity:0; transform:translateY(50px); transition:all 1s ease; font-family:'Playfair Display', serif;}
+
+/* ===== INTRO ===== */
+#intro{position:relative; overflow:hidden;}
+.intro-reveal{position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(120deg,#FFD700,#b19cd9); z-index:2; animation:reveal 2s forwards;}
+@keyframes reveal{0%{left:-100%;}50%{left:0;}100%{left:100%;}}
+#intro h2{z-index:1; position:relative; margin-bottom:20px;}
+#intro .btn{background:linear-gradient(90deg,#FFD700,#b19cd9); color:#0c0c0c; padding:15px 40px; border-radius:50px; font-weight:600; cursor:pointer; transition:0.4s; box-shadow:0 0 30px #FFD700,0 0 50px #b19cd9; position:relative; z-index:1;}
+#intro .btn:hover{transform:scale(1.05); box-shadow:0 0 50px #FFD700,0 0 80px #b19cd9;}
+
+/* ===== ABOUT ===== */
+.about-container{display:flex; flex-wrap:wrap; justify-content:center; gap:25px; opacity:0; transform:translateY(50px); transition:all 1s ease;}
+.about-card{background:rgba(218,165,32,0.05); width:250px; padding:25px; border-radius:15px; cursor:pointer; transition:0.5s; transform-style:preserve-3d; box-shadow:0 0 15px rgba(218,165,32,0.1);}
+.about-card:hover{transform:scale(1.05) rotateY(10deg); box-shadow:0 15px 40px rgba(218,165,32,0.3),0 0 30px #b19cd9;}
+.about-card h3{color:#FFD700; margin-bottom:15px; text-shadow:0 0 5px #FFD700;}
+.about-card p{color:#f0f0f0; font-size:0.95rem; line-height:1.4;}
+
+/* ===== SKILLS ===== */
+.skills-container{display:flex; flex-wrap:wrap; justify-content:center; gap:20px; position:relative; opacity:0; transform:translateY(50px); transition:all 1s ease;}
+.skill-card{background:transparent; width:250px; height:180px; perspective:1000px; cursor:pointer; position:relative;}
+.skill-card-inner{position:relative; width:100%; height:100%; text-align:center; transition:transform 0.8s; transform-style:preserve-3d;}
+.skill-card:hover .skill-card-inner{transform:rotateY(180deg);}
+.skill-card-front, .skill-card-back{position:absolute; width:100%; height:100%; border-radius:15px; backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; box-shadow:0 10px 30px rgba(218,165,32,0.1);}
+.skill-card-front{background:rgba(218,165,32,0.05); color:#FFD700;}
+.skill-card-back{background:rgba(177,156,217,0.1); color:#fff; transform:rotateY(180deg); font-size:0.95rem; padding:15px;}
+.progress-bar{background:rgba(255,255,255,0.15); border-radius:15px; overflow:hidden; height:15px; width:70%; margin-top:10px;}
+.progress-bar div{height:100%; width:0; background:linear-gradient(90deg,#FFD700,#b19cd9); border-radius:15px; animation:fillBar 2s forwards;}
+@keyframes fillBar{from{width:0;} to{width:var(--progress);}}
+
+/* ===== FLOATING SKILL ICONS ===== */
+.skill-icon{position:absolute; width:25px; height:25px; background:linear-gradient(45deg,#FFD700,#b19cd9); border-radius:50%; animation:floatIcon 6s ease-in-out infinite; pointer-events:none; filter:blur(1px);}
+@keyframes floatIcon{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-20px) rotate(180deg);}}
+
+/* ===== PROJECTS ===== */
+.projects-container{display:flex; flex-wrap:wrap; justify-content:center; gap:20px; position:relative; opacity:0; transform:translateY(50px); transition:all 1s ease;}
+.project-card{width:250px; height:180px; perspective:1000px; cursor:pointer; position:relative;}
+.project-card-inner{position:relative; width:100%; height:100%; transform-style:preserve-3d; transition:transform 0.8s;}
+.project-card:hover .project-card-inner{transform:rotateY(180deg);}
+.project-front, .project-back{position:absolute; width:100%; height:100%; border-radius:15px; backface-visibility:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:15px; box-shadow:0 8px 30px rgba(218,165,32,0.1);}
+.project-front{background:rgba(218,165,32,0.05); color:#FFD700; position:relative;}
+.project-front .front-text { 
+  position: absolute; bottom: 10px; left: 15px; font-size: 0.9rem; color:#d0d0d0; z-index:-1; transition:0.5s;
+}
+.project-card:hover .project-front .front-text {
+  transform: translateZ(-40px) rotateY(-5deg); opacity:0.9;
+}
+.project-back{background:rgba(177,156,217,0.1); color:#fff; transform:rotateY(180deg); font-size:0.95rem; padding:15px;}
+
+/* ===== CONTACT ===== */
+#contact{min-height:80vh;}
+.contact-icons{display:flex; gap:35px; flex-wrap:wrap; justify-content:center;}
+.contact-icons a{font-size:2.5rem; color:#fff; transition:0.4s; display:flex; flex-direction:column; align-items:center;}
+.contact-icons a:hover{color:#FFD700; transform:scale(1.5) rotate(10deg); text-shadow:0 0 15px #FFD700;}
+.contact-icons a span{display:block; font-size:1rem; margin-top:5px; color:#c0c0c0;}
+
+/* ===== FOOTER ===== */
+footer{padding:25px; background:rgba(0,0,0,0.7); color:#fff; font-size:1rem; width:100%; text-align:center; margin-top:40px; text-shadow:0 0 5px #FFD700;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav ul{gap:15px;}
+  .about-container,.skills-container,.projects-container{flex-direction:column; gap:20px;}
+  .skill-card,.about-card,.project-card{width:90%;}
+  h2{font-size:2rem;}
+  p{font-size:1rem;}
+}
+</style>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- PARTICLES -->
+<div id="particles"></div>
+
+<!-- NAVBAR -->
+<nav>
+<h1>Kez</h1>
+<ul>
+<li><a href="#intro">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- INTRO -->
+<section id="intro">
+<div class="intro-reveal"></div>
+<h2>Hello, I'm Kez</h2>
+<p>19-year-old coder, developer, BCA student from Punjab. Expert in AI, Web & App Dev, Game Dev. Interactive, premium portfolio experience.</p>
+<button class="btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'});">Learn More About Me</button>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<h2>About Me & Expertise</h2>
+<div class="about-container">
+<div class="about-card"><h3>AI & ML</h3><p>AI projects, ML models, automation, data analysis.</p></div>
+<div class="about-card"><h3>Web Development</h3><p>HTML, CSS, JS, Python backend, frameworks, modern UX/UI.</p></div>
+<div class="about-card"><h3>App Development</h3><p>Android & desktop apps using Java, C#, Python.</p></div>
+<div class="about-card"><h3>Game Development</h3><p>Unity and C# mini/mid-level projects.</p></div>
+<div class="about-card"><h3>Competitive Coding</h3><p>Algorithms, data structures, problem-solving skills.</p></div>
+<div class="about-card"><h3>Other Skills</h3><p>Git, cloud basics, creative UI/UX design.</p></div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills & Progress</h2>
+<div class="skills-container" id="skills-container">
+<div class="skill-card"><div class="skill-card-inner"><div class="skill-card-front"><h3>Python</h3><div class="progress-bar"><div style="--progress:98%"></div></div></div><div class="skill-card-back">AI, automation, web backend scripting.</div></div></div>
+<div class="skill-card"><div class="skill-card-inner"><div class="skill-card-front"><h3>C++</h3><div class="progress-bar"><div style="--progress:85%"></div></div></div><div class="skill-card-back">OOP, algorithms, competitive coding.</div></div></div>
+<div class="skill-card"><div class="skill-card-inner"><div class="skill-card-front"><h3>C</h3><div class="progress-bar"><div style="--progress:95%"></div></div></div><div class="skill-card-back">Data structures, low-level programming.</div></div></div>
+<div class="skill-card"><div class="skill-card-inner"><div class="skill-card-front"><h3>C#</h3><div class="progress-bar"><div style="--progress:100%"></div></div></div><div class="skill-card-back">Windows apps, Unity games.</div></div></div>
+<div class="skill-card"><div class="skill-card-inner"><div class="skill-card-front"><h3>HTML</h3><div class="progress-bar"><div style="--progress:100%"></div></div></div><div class="skill-card-back">Responsive layouts, semantic HTML.</div></div></div>
+<div class="skill-card"><div class="skill-card-inner"><div class="skill-card-front"><h3>Java</h3><div class="progress-bar"><div style="--progress:87%"></div></div></div><div class="skill-card-back">Android dev, backend understanding.</div></div></div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Projects & Portfolio</h2>
+<div class="projects-container">
+  <div class="skill-card project-card">
+    <div class="skill-card-inner project-card-inner">
+      <div class="skill-card-front project-front">
+        <h3>AI Chatbot</h3>
+        <p class="front-text">Python, NLP, AI model</p>
+      </div>
+      <div class="skill-card-back project-back">
+        <p>Built intelligent chatbot with AI features.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card project-card">
+    <div class="skill-card-inner project-card-inner">
+      <div class="skill-card-front project-front">
+        <h3>Website Builder</h3>
+        <p class="front-text">HTML/CSS/JS, Responsive</p>
+      </div>
+      <div class="skill-card-back project-back">
+        <p>Modern interactive portfolio websites.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card project-card">
+    <div class="skill-card-inner project-card-inner">
+      <div class="skill-card-front project-front">
+        <h3>Mobile App</h3>
+        <p class="front-text">Java/Kotlin Android App</p>
+      </div>
+      <div class="skill-card-back project-back">
+        <p>Productivity app development for Android.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="skill-card project-card">
+    <div class="skill-card-inner project-card-inner">
+      <div class="skill-card-front project-front">
+        <h3>Game Dev</h3>
+        <p class="front-text">Unity, C# Game Project</p>
+      </div>
+      <div class="skill-card-back project-back">
+        <p>Designed 2D/3D mini-games in Unity engine.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="contact-icons">
+<a href="https://instagram.com/zeqtz" target="_blank"><i class="fab fa-instagram"></i><span>Instagram</span></a>
+<a href="https://t.me/kezleave" target="_blank"><i class="fab fa-telegram"></i><span>Telegram</span></a>
+<a href="mailto:samwasinnocent@gmail.com"><i class="fas fa-envelope"></i><span>Email</span></a>
+</div>
+</section>
+
+<footer>&copy; 2025 Kez Portfolio. All Rights Reserved.</footer>
+
+<script>
+// PARTICLES
+const particles=document.getElementById('particles');let mouseX=0,mouseY=0;
+document.addEventListener('mousemove',e=>{mouseX=e.clientX;mouseY=e.clientY;});
+for(let i=0;i<120;i++){let p=document.createElement('div');p.classList.add('particle');let s=Math.random()*6+2;p.style.width=s+'px';p.style.height=s+'px';p.style.top=Math.random()*100+'%';p.style.left=Math.random()*100+'%';p.dataset.speed=(Math.random()*0.5+0.1);particles.appendChild(p);}
+function animateParticles(){document.querySelectorAll('.particle').forEach(p=>{let sp=parseFloat(p.dataset.speed);let x=parseFloat(p.offsetLeft);let y=parseFloat(p.offsetTop);let dx=(mouseX-x)*sp;let dy=(mouseY-y)*sp;p.style.transform=`translate(${dx}px,${dy}px)`;});requestAnimationFrame(animateParticles);}
+animateParticles();
+
+// PROGRESS
+document.querySelectorAll('.progress-bar div').forEach(b=>{setTimeout(()=>{b.style.width=b.style.getPropertyValue('--progress');},500);});
+
+// FLOATING SKILL ICONS
+const skillsContainer=document.getElementById('skills-container');
+for(let i=0;i<15;i++){let icon=document.createElement('div');icon.classList.add('skill-icon');icon.style.left=Math.random()*90+'%';icon.style.top=Math.random()*80+'%';icon.style.width=10+Math.random()*15+'px';icon.style.height=10+Math.random()*15+'px';skillsContainer.appendChild(icon);}
+
+// SCROLL TRIGGER ANIMATION
+const observer=new IntersectionObserver((entries)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.style.opacity='1';entry.target.style.transform='translateY(0)';}});},{threshold:0.2});
+document.querySelectorAll('section h2, section p, .about-container, .skills-container, .projects-container').forEach(el=>observer.observe(el));
+
+// 3D scroll parallax + mouse movement
+window.addEventListener('mousemove',e=>{
+  const sections=document.querySelectorAll('section');
+  const cx=window.innerWidth/2,cy=window.innerHeight/2;
+  const dx=e.clientX-cx,dy=e.clientY-cy;
+  sections.forEach(sec=>{
+    const offsetY=window.scrollY - sec.offsetTop + window.innerHeight/2;
+    sec.style.transform=`perspective(1500px) rotateX(${offsetY*0.02 + dy*0.01}deg) rotateY(${dx*0.01}deg) translateZ(${offsetY*0.15}px)`;
+  });
+});
+window.addEventListener('scroll',()=>{
+  const sections=document.querySelectorAll('section');
+  sections.forEach(sec=>{
+    const offsetY=window.scrollY - sec.offsetTop + window.innerHeight/2;
+    sec.style.transform=`perspective(1500px) rotateX(${offsetY*0.02}deg) translateZ(${offsetY*0.15}px)`;
+  });
+});
+</script>
+</body>
+</html>
